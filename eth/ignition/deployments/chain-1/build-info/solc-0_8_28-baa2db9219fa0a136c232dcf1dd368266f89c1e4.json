@@ -1,0 +1,39 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-baa2db9219fa0a136c232dcf1dd368266f89c1e4",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "userSourceNameMap": {
+    "contracts/CryptoBook.sol": "project/contracts/CryptoBook.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode",
+            "evm.deployedBytecode",
+            "evm.methodIdentifiers",
+            "metadata"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/CryptoBook.sol": {
+        "content": "//SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.0;\r\n\r\ncontract ContactFactory {\r\n    mapping(address => address) public ownerToContact;\r\n\r\n    modifier onlyNewRecords() {\r\n        require(ownerToContact[msg.sender] == address(0), \"You already have a contact!\");\r\n        _;\r\n    }\r\n\r\n    function createContact(string memory _telegram, string memory _discord) public onlyNewRecords {\r\n        Contact contact = new Contact(msg.sender, _telegram, _discord);\r\n        ownerToContact[msg.sender] = address(contact);\r\n    }\r\n\r\n    function createContact(string memory _telegram) public onlyNewRecords {\r\n        Contact contact = new Contact(msg.sender, _telegram, \"\");\r\n        ownerToContact[msg.sender] = address(contact);\r\n    }\r\n}\r\n\r\ncontract Contact {\r\n    address public owner;\r\n    string public telegram;\r\n    string public discord;\r\n    string public desc;\r\n\r\n    modifier onlyOwner() {\r\n        require(owner == msg.sender, \"You are not an owner!\");\r\n        _;\r\n    }\r\n\r\n    constructor(address _owner, string memory _telegram, string memory _discord) {\r\n        owner = _owner;\r\n        telegram = _telegram;\r\n        discord = _discord;\r\n    }\r\n\r\n    function setTelegram(string memory _telegram) public onlyOwner {\r\n        telegram = _telegram;\r\n    }\r\n\r\n    function setDiscord(string memory _discord) public onlyOwner {\r\n        discord = _discord;\r\n    }\r\n\r\n    function setDesc(string memory _desc) public onlyOwner {\r\n        desc = _desc;\r\n    }\r\n}"
+      }
+    }
+  }
+}
