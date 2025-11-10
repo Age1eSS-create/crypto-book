@@ -1,15 +1,17 @@
 "use client";
 
-import { Button, FormControl, InputLabel, OutlinedInput, Typography } from "@mui/material";
+import { Button, Divider, FormControl, InputLabel, List, ListItem, ListItemText, OutlinedInput, Typography } from "@mui/material";
 import React, { useState } from "react";
 import { getContactByAddress } from "../../utils/getContactByAddress";
 
 export const ShowContract = () => {
   const [address, setAddress] = useState("");
   const [error, setError] = useState<string>("");
+  const [contactInfo, setContactInfo] = useState<{ telegram: string, discord: string, desc: string } | null>(null);
 
   const handleAddContract = async (): Promise<void> => {
     setError("");
+    console.log("address:", address);
 
     if (address.trim() === "") {
       setError("Адрес не может быть пустым");
@@ -19,6 +21,7 @@ export const ShowContract = () => {
     try {
       // Получаем провайдер с автоматическим переключением на Sepolia
       const contactInfo = await getContactByAddress(address);
+      setContactInfo(contactInfo);
       console.log("contactInfo:", contactInfo);
     } catch (err: any) {
       console.error(err);
@@ -56,6 +59,21 @@ export const ShowContract = () => {
         <Typography variant="body1" color="error" sx={{ marginTop: 1 }}>
           {error}
         </Typography>
+      )}
+      {contactInfo && (
+        <List>
+          <ListItem>
+            <ListItemText primary="Telegram" secondary={contactInfo?.telegram} />
+          </ListItem>
+          <Divider variant="fullWidth" component="li" />
+          <ListItem>
+            <ListItemText primary="Discord" secondary={contactInfo?.discord} />
+          </ListItem>
+          <Divider variant="fullWidth" component="li" />
+          <ListItem>
+            <ListItemText primary="Desc" secondary={contactInfo?.desc} />
+          </ListItem>
+      </List>
       )}
     </React.Fragment>
   );
